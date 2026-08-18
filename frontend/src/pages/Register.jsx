@@ -24,7 +24,7 @@ export default function Register() {
   return (
     <div className="auth-shell">
       <div>
-        {/* <div className="auth-brand">Relay</div> */}
+        <div className="auth-brand"></div>
         <form onSubmit={handleSubmit} className="form-card">
           <h1 className="page-title" style={{fontSize: '18px', marginBottom: '4px'}}>Create account</h1>
           {error && <p className="error-text">{error}</p>}
