@@ -77,7 +77,7 @@ async function login(req, res) {
     // Credentials verified — create the session
     req.session.userId = user.id;
     req.session.role = user.role; 
-
+    console.log('Session created for user:', user.id, '| Session ID:', req.sessionID);
     res.json({
       message: 'Login successful.',
       user: { id: user.id, name: user.name, email: user.email, role: user.role }
