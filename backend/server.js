@@ -45,31 +45,31 @@ app.use('/api/calendar', calendarRoutes);
 app.use('/api/profile', profileRoutes);
 app.use('/api/groups', groupRoutes);
 
-// app.get('/api/health', async (req, res) => {
-//   try {
-//     const result = await pool.query('SELECT NOW()');
-//     res.json({ status: 'ok', dbTime: result.rows[0].now });
-//   } catch (err) {
-//     console.error(err);
-//     res.status(500).json({ status: 'error', message: 'Database connection failed' });
-//   }
-// });
-
 app.get('/api/health', async (req, res) => {
   try {
     const result = await pool.query('SELECT NOW()');
-    res.json({ 
-      status: 'ok', 
-      dbTime: result.rows[0].now,
-      nodeEnv: process.env.NODE_ENV,
-      hasSessionSecret: !!process.env.SESSION_SECRET,
-      frontendUrl: process.env.FRONTEND_URL
-    });
+    res.json({ status: 'ok', dbTime: result.rows[0].now });
   } catch (err) {
     console.error(err);
     res.status(500).json({ status: 'error', message: 'Database connection failed' });
   }
 });
+
+// app.get('/api/health', async (req, res) => {
+//   try {
+//     const result = await pool.query('SELECT NOW()');
+//     res.json({ 
+//       status: 'ok', 
+//       dbTime: result.rows[0].now,
+//       nodeEnv: process.env.NODE_ENV,
+//       hasSessionSecret: !!process.env.SESSION_SECRET,
+//       frontendUrl: process.env.FRONTEND_URL
+//     });
+//   } catch (err) {
+//     console.error(err);
+//     res.status(500).json({ status: 'error', message: 'Database connection failed' });
+//   }
+// });
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
